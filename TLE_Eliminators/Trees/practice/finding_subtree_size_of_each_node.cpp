@@ -14,6 +14,16 @@ void dfs(vector<vector<int>>& arr, int root, int parent, vector<int>& s) {
     }
 }
 
+void findSubtreeSizes(vector<vector<int>>& tree, int root, int parent, vector<int>& ans) {
+    int size = 0;
+    for(int child : tree[root]) {
+        if(child != parent) {
+            findSubtreeSizes(tree, child, root, ans);
+            size += ans[child];
+        }
+    }
+    ans[root] = 1 + size;
+}
 int main() {
     int n;
     cin >> n;
@@ -26,7 +36,7 @@ int main() {
     }
 
     vector<int> subtreeSizeOfEachNode(n + 1);
-    dfs(arr, 1, -1, subtreeSizeOfEachNode);
+    findSubtreeSizes(arr, 1, -1, subtreeSizeOfEachNode);
     for(int i = 1; i <= n; i++) {
         cout << i << " : " << subtreeSizeOfEachNode[i] << endl;
     }

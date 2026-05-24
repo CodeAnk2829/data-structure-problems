@@ -14,6 +14,19 @@ int dfs(vector<vector<int>>& arr, int root, int parent) {
     return noOfLeafNodes;
 }
 
+
+
+int findLeafNodes(vector<vector<int>>& tree, int root, int parent) {
+    // base case
+    if(tree[root].size() == 1 && tree[root][0] == parent) return 1;
+    int count = 0;
+    for(int child : tree[root]) {
+        if(child != parent) {
+            count += findLeafNodes(tree, child, root);
+        }
+    }
+    return count;
+}
 int main() {
     int n;
     cin >> n;
@@ -25,7 +38,7 @@ int main() {
         arr[v].push_back(u);
     }
 
-    int ans = dfs(arr, 1, -1);
+    int ans = findLeafNodes(arr, 1, -1);
     cout << ans << endl;
     return 0;
 }

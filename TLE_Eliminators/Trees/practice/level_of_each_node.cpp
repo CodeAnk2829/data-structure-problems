@@ -35,6 +35,36 @@ void bfs(vector<vector<int>> arr, int root, vector<int>& level) {
     }
 }
 
+void dfs2(vector<vector<int>>& arr, int root, int parent, int currentLvl, vector<int>& level) {
+    level[root] = currentLvl;
+    for(int child : arr[root]) {
+        if(child != parent) {
+            dfs2(arr, child, root, currentLvl + 1, level);
+        }
+    }
+}
+
+void bfs2(vector<vector<int>>& tree, int root, vector<int>& level) {
+    int n = tree.size();
+    vector<bool> visited(n, false);
+    queue<int> pendingNodes;
+    pendingNodes.push(root);
+    visited[root] = true;
+    level[root] = 0;
+    while(!pendingNodes.empty()) {
+        int node = pendingNodes.front();
+        pendingNodes.pop();
+        
+        for(int child : tree[node]) {
+            if(!visited[child]) {
+                visited[child] = true;
+                pendingNodes.push(child);
+                level[child] = level[node] + 1;
+            }
+        }
+    }
+}
+
 int main() {    
     int n;
     cin >> n;
@@ -49,7 +79,7 @@ int main() {
 
     vector<int> level(n, 0);
     // dfs(arr, 0, -1, 0, level);
-    bfs(arr, 0, level);
+    bfs2(arr, 0, level);
     for(int i = 0; i < n; i++) {
         cout << i << ": " << level[i] << endl;
     }

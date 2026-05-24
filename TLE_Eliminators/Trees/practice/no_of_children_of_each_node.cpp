@@ -15,6 +15,17 @@ void dfs(vector<vector<int>>& arr, int root, int parent, vector<int>& childrenOf
     childrenOfEachNOde[root] = count;
 }
 
+void storeChildren(vector<vector<int>>& tree, int root, int parent, vector<int>& deg) {
+   int countChildren = 0;
+   for(int child : tree[root]) {
+    if(child != parent) {
+        storeChildren(tree, child, root, deg);
+        countChildren++;
+    }
+   }
+   deg[root] = countChildren;
+}
+
 int main() {
     int n;
     cin >> n;
@@ -27,7 +38,7 @@ int main() {
     }
 
     vector<int> childrenOfEachNode(n + 1);
-    dfs(arr, 1, -1, childrenOfEachNode);
+    storeChildren(arr, 1, -1, childrenOfEachNode);
     for(int i = 1; i <= n; i++) {
         cout << i << " : " << childrenOfEachNode[i] << endl;
     }

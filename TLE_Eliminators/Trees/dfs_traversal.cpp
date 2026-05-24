@@ -1,4 +1,5 @@
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
 using namespace std;
 
 void dfs(int currentNode, vector<vector<int>>& adj, vector<int>& vis, vector<int>& ans) {

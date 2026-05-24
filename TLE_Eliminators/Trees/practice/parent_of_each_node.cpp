@@ -32,6 +32,36 @@ void bfs(vector<vector<int>>& arr, int root, vector<int>& parents) {
     }
 }
 
+void dfs2(vector<vector<int>>& tree, int root, int parent, vector<int>& parents) {
+    parents[root] = parent;
+    for(int child : tree[root]) {
+        if(child != parent) {
+            dfs2(tree, child, root, parents);
+        }
+    }
+}
+
+void bfs2(vector<vector<int>>& tree, int root, int parent, vector<int>& parents) {
+    vector<bool> visited(tree.size() + 1, false);
+    queue<int> pendingNodes;
+    pendingNodes.push(root);
+    visited[root] = true;
+    parents[root] = parent;
+    
+    while(!pendingNodes.empty()) {
+        int node = pendingNodes.front();
+        pendingNodes.pop();
+
+        for(int child : tree[node]) {
+            if(!visited[child]) {
+                visited[child] = true;
+                pendingNodes.push(child);
+                parents[child] = node;
+            }
+        }
+    }
+}
+
 int main() {
     int n;
     cin >> n;
