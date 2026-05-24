@@ -1,7 +1,8 @@
 // https://codeforces.com/problemset/problem/913/B
 
-#include <bits/stdc++.h>
-        using namespace std;
+#include <iostream>
+#include <vector>
+using namespace std;
 
 void markLeafs(int n, vector<vector<int>>& adj, vector<bool>& leafs) {
     for (int i = 1; i <= n; i++) {

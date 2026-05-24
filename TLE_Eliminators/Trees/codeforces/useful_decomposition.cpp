@@ -1,6 +1,7 @@
 // https://codeforces.com/problemset/problem/981/C
 
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
 using namespace std;
 
 #define nline '\n';
